@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter/services.dart';
 import 'screens/dashboard_screen.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.dark,
+    ),
+  );
   runApp(const SmartHomeApp());
 }
 
@@ -11,17 +19,27 @@ class SmartHomeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF38BDF8),
+      brightness: Brightness.dark,
+    );
+
     return MaterialApp(
+      title: 'Smart Home Dashboard',
       debugShowCheckedModeBanner: false,
-      title: 'Smart Home',
-      theme: ThemeData(
+      themeMode: ThemeMode.dark,
+      darkTheme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF5F7F7),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF4AA7A8),
-          brightness: Brightness.light,
+        colorScheme: colorScheme,
+        scaffoldBackgroundColor: const Color(0xFF090D16),
+        cardTheme: CardThemeData(
+          color: const Color(0xFF111827),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(color: Colors.white.withValues(alpha: 0.07)),
+          ),
         ),
-        fontFamily: null,
       ),
       home: const DashboardScreen(),
     );
